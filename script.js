@@ -25,7 +25,13 @@ flowers.forEach((flower, index) => {
 
 const miga = document.querySelector('.miga');
 if (miga) {
-  fetch('assets/miga/frames.json').then(response => { if (!response.ok) throw new Error('Miga'); return response.json(); }).then(animations => {
+  fetch('assets/miga/frames.json').then(response => { if (!response.ok) throw new Error('Miga'); return response.json(); }).then(async animations => {
+    const files = new Set(Object.values(animations).flatMap(animation => animation.frames.map(frame => frame.file)));
+    await Promise.all([...files].map(file => {
+      const image = new Image();
+      image.src = `assets/miga/${file}`;
+      return image.decode();
+    }));
     const frame = miga.querySelector('.miga-frame');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let current = '', started;
