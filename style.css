@@ -2071,3 +2071,37 @@ body {
     opacity: 1;
   }
 }
+/* Foreground copy stays readable over the animated scene. */
+.content { z-index: 300; text-align: center; padding: 1.5rem; }
+.content h1 { margin-bottom: .6rem; }
+.content p { color: #fff4e5; }
+.cta-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; background: #783d31; text-decoration: none; }
+.cta-button:focus-visible, .flower:focus-visible { outline: 3px solid #fff2a1; outline-offset: 5px; }
+.message-panel { position: fixed; z-index: 300; top: max(1rem, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(92%, 600px); text-align: center; pointer-events: none; }
+.message-panel p { padding: .7rem 1rem; margin: 0 0 .5rem; border-radius: .8rem; background: rgba(1, 1, 19, .86); color: #fff; font: 500 clamp(.95rem, 2.5vw, 1.15rem)/1.4 system-ui, sans-serif; opacity: 0; animation: reveal-message 1s 5s forwards; }
+.message-panel .final-message { animation-delay: 10s; }
+.show-final .final-message { animation-delay: 0s; }
+@keyframes reveal-message { to { opacity: 1; } }
+footer { position: fixed; z-index: 300; bottom: max(.6rem, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: 95%; text-align: center; color: #fff4dd; font: 400 .8rem/1.4 system-ui,sans-serif; text-shadow: 0 1px 5px #000, 0 1px 5px #000; pointer-events: none; }
+.flower { cursor: pointer; }
+.flower-message { position: fixed; z-index: 310; max-width: min(85vw, 300px); padding: .5rem .8rem; border-radius: .7rem; transform: translateX(-50%); background: #171524; color: white; text-align: center; font: 500 1rem/1.35 system-ui,sans-serif; opacity: 0; pointer-events: none; transition: opacity .35s; }
+.flower-message.show { opacity: 1; }
+.miga { position: fixed; z-index: 15; width: 160px; height: 160px; bottom: 4vh; left: calc(50% - 80px); pointer-events: none; }
+.miga-frame { position: absolute; background-repeat: no-repeat; }
+.flower--tapped .flower__leafs { animation: miga-sway .6s ease-in-out 2; transform-origin: bottom center; }
+@keyframes miga-sway { 0%,100% { transform: rotate(0); } 50% { transform: rotate(18deg); } }
+@media (orientation: portrait) {
+  .flowers { transform: scale(1.18); }
+  .flower--2 { margin-left: -5vmin; }
+  .flower--3 { margin-left: 5vmin; }
+  .miga { bottom: 6vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .bubble { display: none; }
+  .message-panel p { opacity: 1; }
+}
+.landing { align-items: center; }
+/* Keep the landing copy legible over every part of the animated background. */
+.landing .content { background: #010113; border-radius: 1rem; }
+.landing .cta-button:hover { background-color: #713529; }
