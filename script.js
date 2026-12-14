@@ -28,7 +28,7 @@ if (miga) {
   fetch('assets/miga/frames.json').then(response => { if (!response.ok) throw new Error('Miga'); return response.json(); }).then(animations => {
     const frame = miga.querySelector('.miga-frame');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let current = '', started = performance.now();
+    let current = '', started;
     function draw(name, elapsed) {
       const animation = animations[name];
       const data = animation.frames[Math.floor(elapsed * animation.fps / 1000) % animation.frames.length];
@@ -37,6 +37,7 @@ if (miga) {
     }
     if (reduced) { draw('sleep', 0); return; }
     function animate(now) {
+      if (started === undefined) started = now;
       const elapsed = now - started;
       const name = elapsed < 4000 ? 'walk' : elapsed < 5000 ? 'swat' : 'sleep';
       if (name !== current) { current = name; if (name === 'swat') flowers[1].classList.add('flower--tapped'); }
@@ -47,5 +48,5 @@ if (miga) {
       else draw('sleep', 0);
     }
     requestAnimationFrame(animate);
-  }).catch(() => { miga.hidden = true; });
+  }).catch(() => {});
 }
