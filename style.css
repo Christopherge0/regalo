@@ -1926,6 +1926,12 @@ footer {
   .moon-cat { top: auto; bottom: 58vh; }
   .landing .moon-cat { bottom: auto; top: 7vh; }
 }
+@media (orientation: landscape) and (min-width: 1000px) {
+  .message-panel { left: 4vw; transform: none; width: min(32vw, 430px); top: 2.4rem; }
+}
+@media (orientation: landscape) and (max-width: 999px) {
+  .flowers { transform: scale(.72); }
+}
 @media (max-height: 560px) and (orientation: landscape) {
   .message-panel { width: min(70vw, 520px); top: .8rem; }
   .msg { font-size: .95rem; }
