@@ -1,100 +1,3 @@
-*,
-*::after,
-*::before {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-}
-.container {
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  background-color: #282c34;
-  color: white;
-  padding: 20px;
-  border-radius: 30px;
-  transition: transform 0.1s; /* Suaviza el movimiento */
-}
-
-.night {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: black;
-    z-index: -1;
-}
-
-.bubbles {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: 0;
-}
-
-.bubble {
-    position: absolute;
-    bottom: -100px;
-    background-color: transparent;
-    box-shadow: none !important;
-    border-radius: 50%;
-    animation: rise 20s infinite;
-}
-
-.heart {
-    fill: red;
-    width: 100%;
-    height: 100%;
-}
-
-@keyframes rise {
-    0% {
-        transform: translateY(0);
-    }
-    100% {
-        transform: translateY(-1000px);
-    }
-}
-
-/* Contenido centrado */
-.content {
-    position: relative;
-    z-index: 1;
-}
-
-h1 {
-    font-size: 2.5rem;
-    color: #fff;
-}
-
-p {
-    font-size: 1.2rem;
-    margin-bottom: 20px;
-    color: #fff;
-}
-
-.cta-button {
-    padding: 10px 20px;
-    background-color: #282c34;
-    border: none;
-    color: white;
-    font-size: 1rem;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-}
-
-.cta-button:hover {
-    background-color: #ff4c3b;
-}
-
-
 :root {
   --dark-color: #010113;
   overflow-x: clip;
@@ -1638,475 +1541,392 @@ body {
     transform: scale(0);
   }
 }
-.container * {
+
+/* ===== Pausa hasta que todo cargue (sin cambiar el tamaño de la página) ===== */
+.not-loaded * {
   -webkit-animation-play-state: paused !important;
   animation-play-state: paused !important;
-} /*# sourceMappingURL=main.css.map */
-.bubbles {
-  position: absolute;
-  top: 0;
+}
+
+/* ===== Fuentes ===== */
+@font-face {
+  font-family: "Dancing Script";
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/dancing-script-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Quicksand";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("assets/fonts/quicksand.woff2") format("woff2");
+}
+
+/* ===== Base: escena fija que no cambia de tamaño ===== */
+:root {
+  --rosa: #ffb6cb;
+  --rosa-fuerte: #ff8fb1;
+  --lila: #cdb8ff;
+  --crema: #fff5ea;
+  --oro: #ffe08a;
+  --tarjeta: rgba(24, 18, 46, 0.86);
+  --borde: rgba(255, 182, 203, 0.28);
+  --letra: "Quicksand", system-ui, sans-serif;
+  --mano: "Dancing Script", "Brush Script MT", cursive;
+}
+html { background: #05040f; height: 100%; }
+body {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  font-family: var(--letra);
+  color: var(--crema);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.night {
+  position: fixed;
+  inset: 0;
   left: 0;
-  height: 100%;
+  transform: none;
   width: 100%;
+  height: 100%;
+  z-index: -1;
+  filter: none;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% 105%, rgba(255, 150, 190, 0.20), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 70%, rgba(255, 224, 138, 0.08), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 80% 0%, rgba(150, 120, 255, 0.16), transparent 70%),
+    linear-gradient(#0d0b2a, #06051a 55%, #05040f);
+}
+
+/* ===== Cielo con estrellas ===== */
+.sky { position: fixed; inset: 0; pointer-events: none; }
+.star {
+  position: absolute;
+  width: 2px; height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  opacity: 0.25;
+  animation: twinkle var(--t, 4s) ease-in-out infinite var(--d, 0s);
+}
+@keyframes twinkle { 50% { opacity: 1; transform: scale(1.4); } }
+
+/* ===== Luna con gatito ===== */
+.moon-cat {
+  position: fixed;
+  right: max(4vw, 14px);
+  top: 18vh;
+  width: clamp(70px, 11vmin, 120px);
+  pointer-events: none;
+  filter: drop-shadow(0 0 18px rgba(255, 230, 160, 0.45));
+  animation: moon-float 7s ease-in-out infinite;
+}
+.moon-cat svg { display: block; width: 100%; height: auto; overflow: visible; }
+.moon-cat .tail { transform-origin: 60px 74px; animation: tail-sway 3.2s ease-in-out infinite; }
+@keyframes moon-float { 50% { transform: translateY(-8px); } }
+@keyframes tail-sway { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(14deg); } }
+.landing .moon-cat { top: 9vh; }
+
+/* ===== Corazones y huellitas flotando ===== */
+.floaties { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.floaty {
+  position: absolute;
+  bottom: -60px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  color: var(--c);
+  opacity: 0;
+  animation: float-up var(--t) linear infinite var(--d);
+}
+.floaty svg { width: 100%; height: 100%; fill: currentColor; animation: sway 3.5s ease-in-out infinite alternate; }
+@keyframes float-up {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: var(--o); }
+  85% { opacity: var(--o); }
+  100% { transform: translateY(calc(-100dvh - 120px)); opacity: 0; }
+}
+@keyframes sway { from { transform: translateX(-12px) rotate(-12deg); } to { transform: translateX(12px) rotate(12deg); } }
+
+/* ===== Tarjeta con orejitas de gato ===== */
+.cat-card {
+  position: relative;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 143, 177, 0.18);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.cat-card::before,
+.cat-card::after {
+  content: "";
+  position: absolute;
+  top: -21px;
+  width: 38px;
+  height: 30px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background-color: var(--tarjeta);
+  background-image: radial-gradient(ellipse 28% 42% at 50% 78%, rgba(255, 143, 177, 0.7), transparent 75%);
+}
+.cat-card::before { left: 30px; transform: rotate(-12deg); }
+.cat-card::after { right: 30px; transform: rotate(12deg); }
+
+/* ===== Portada ===== */
+.landing { align-items: center; justify-content: center; }
+.landing .content {
+  z-index: 300;
+  width: min(88vw, 440px);
+  padding: 2.2rem 1.6rem 1.8rem;
+  text-align: center;
+  animation: card-in 1.2s cubic-bezier(.2, .8, .2, 1) both;
+}
+.landing h1 {
+  font: 600 clamp(2.4rem, 9vw, 3.3rem)/1.1 var(--mano);
+  color: var(--rosa);
+  text-shadow: 0 0 22px rgba(255, 143, 177, 0.45);
+  margin: 0 0 .9rem;
+}
+.landing .content p {
+  font: 500 1.1rem/1.5 var(--letra);
+  color: var(--crema);
+  margin: 0 0 1.6rem;
+}
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 50px;
+  padding: .8rem 1.6rem;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(135deg, #ff9dbb, #c9a2ff);
+  color: #2a1438;
+  font: 600 1.05rem var(--letra);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(255, 143, 177, 0.4);
+  transition: transform .25s ease, box-shadow .25s ease;
+  animation: soft-pulse 2.8s ease-in-out infinite 1.5s;
+}
+.cta-button:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255, 143, 177, 0.55); }
+.cta-button:focus-visible, .flower:focus-visible, .letter-btn:focus-visible, .letter__close:focus-visible, .message-card:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 4px;
+}
+@keyframes soft-pulse { 50% { box-shadow: 0 6px 30px rgba(255, 143, 177, 0.7); } }
+@keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+.landing .content .hint { margin: 1.1rem 0 0; font-size: .85rem; opacity: .7; }
+
+/* ===== Mensajes en la sorpresa ===== */
+.message-panel {
+  position: fixed;
+  z-index: 300;
+  top: calc(max(1rem, env(safe-area-inset-top)) + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 540px);
+  text-align: center;
+}
+.message-card {
+  padding: 1.1rem 1.3rem .9rem;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.message-card.is-visible { opacity: 1; transform: none; }
+.msg-stack { display: grid; }
+.msg {
+  grid-area: 1 / 1;
+  align-self: center;
+  margin: 0;
+  font: 500 clamp(1rem, 3.6vw, 1.15rem)/1.5 var(--letra);
+  color: var(--crema);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+.msg.is-on { opacity: 1; transform: none; }
+.msg--love {
+  font: 600 clamp(1.7rem, 6.5vw, 2.2rem)/1.2 var(--mano);
+  color: var(--rosa);
+  text-shadow: 0 0 18px rgba(255, 143, 177, 0.5);
+}
+.msg-dots { display: flex; justify-content: center; gap: 6px; margin-top: .7rem; }
+.msg-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 182, 203, .3); transition: background .5s, transform .5s; }
+.msg-dots span.is-on { background: var(--rosa); transform: scale(1.3); }
+.letter-btn {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translate(-50%, 8px);
+  white-space: nowrap;
+  min-height: 46px;
+  padding: .65rem 1.3rem;
+  font-size: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .8s ease, transform .8s ease, visibility 0s .8s;
+}
+.letter-btn.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .8s ease, transform .8s ease; }
+.letter-btn:hover { transform: translate(-50%, -2px); }
+
+/* ===== Cartita ===== */
+.letter {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(5, 4, 15, 0.72);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s ease, visibility 0s .5s;
+}
+.letter.is-open { opacity: 1; visibility: visible; transition: opacity .5s ease; }
+.letter__paper {
+  position: relative;
+  width: min(92vw, 460px);
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  padding: 2.2rem 1.6rem 1.5rem;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 182, 203, .25), transparent 40%),
+    linear-gradient(#fffaf3, #fdeee6);
+  color: #4a2b3d;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+  text-align: left;
+}
+.letter__wrap { position: relative; transform: translateY(20px) scale(.96); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.letter.is-open .letter__wrap { transform: none; }
+.letter__seal {
+  position: absolute;
+  z-index: 1;
+  top: 0; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, #ff8fb1, #c58cff);
+  box-shadow: 0 4px 14px rgba(255, 143, 177, .5);
+  color: #fff;
+}
+.letter__seal svg { width: 26px; height: 26px; fill: currentColor; }
+.letter h2 { font: 600 2rem/1.1 var(--mano); color: #d4587f; margin: .4rem 0 .9rem; }
+.letter p { font: 500 1rem/1.6 var(--letra); color: #4a2b3d; margin: 0 0 .85rem; }
+.letter .letter__love { font: 600 1.55rem/1.25 var(--mano); color: #d4587f; margin-top: 1.1rem; }
+.letter .letter__sign { text-align: right; font: 600 1.25rem var(--mano); color: #8a5a73; }
+.letter__close {
+  display: block;
+  margin: 1.2rem auto 0;
+  min-height: 44px;
+  padding: .55rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f6d3df;
+  color: #6b2f4b;
+  font: 600 .95rem var(--letra);
+  cursor: pointer;
+}
+
+/* ===== Flores, mensajito al tocar y huellitas ===== */
+.flower { cursor: pointer; }
+.flower-message {
+  position: fixed;
+  z-index: 310;
+  max-width: min(80vw, 280px);
+  padding: .55rem .95rem;
+  border-radius: 16px;
+  transform: translate(-50%, 6px);
+  background: rgba(24, 18, 46, .92);
+  border: 1px solid var(--borde);
+  color: var(--crema);
+  text-align: center;
+  font: 600 1rem/1.35 var(--letra);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease, transform .35s ease;
+}
+.flower-message.show { opacity: 1; transform: translate(-50%, 0); }
+.paw-print {
+  position: fixed;
+  z-index: 305;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  color: var(--rosa);
+  pointer-events: none;
+  animation: paw-stamp 1.6s ease-out forwards;
+}
+.paw-print svg { width: 100%; height: 100%; fill: currentColor; }
+.paw-print.heart-pop { color: var(--rosa-fuerte); animation-name: heart-pop; }
+@keyframes paw-stamp {
+  0% { opacity: 0; transform: scale(.4) rotate(var(--r, 0deg)); }
+  15% { opacity: .9; transform: scale(1.1) rotate(var(--r, 0deg)); }
+  30% { transform: scale(1) rotate(var(--r, 0deg)); }
+  100% { opacity: 0; transform: scale(1) rotate(var(--r, 0deg)); }
+}
+@keyframes heart-pop {
+  0% { opacity: 0; transform: translate(0, 0) scale(.3); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--hx, 0), -70px) scale(1.1); }
+}
+.paw-trail { position: fixed; inset: 0; pointer-events: none; z-index: 12; }
+.paw-trail .trail-paw {
+  position: absolute;
+  width: 16px; height: 16px;
+  color: rgba(255, 182, 203, .55);
+  opacity: 0;
+  animation: trail 7s ease-out forwards var(--d);
+}
+.paw-trail .trail-paw svg { width: 100%; height: 100%; fill: currentColor; transform: rotate(90deg); }
+@keyframes trail { 8% { opacity: 1; } 60% { opacity: .8; } 100% { opacity: 0; } }
+
+footer {
+  position: fixed;
+  z-index: 300;
+  bottom: max(.6rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  text-align: center;
+  color: rgba(255, 245, 234, .8);
+  font: 500 .85rem/1.4 var(--letra);
+  text-shadow: 0 1px 6px #000;
   pointer-events: none;
 }
 
-.bubble {
-  position: absolute;
-  z-index: 200;
-  border-radius: 50%;
-}
-.bubble:nth-child(1) {
-  top: 8%;
-  left: 60%;
-
-  height: 11vmin;
-  width: 11vmin;
-  -webkit-animation: love-burst 3s infinite 0s;
-  animation: love-burst 3s infinite 0s;
-  box-shadow: inset 0 0 0 5.5vmin transparent;
-  -webkit-transform: translate(0, 0.05em) scale(0);
-  transform: translate(0, 0.05em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(2) {
-  top: 83%;
-  left: 14%;
-  height: 20vmin;
-  width: 20vmin;
-  -webkit-animation: love-burst 3s infinite 0.15s;
-  animation: love-burst 3s infinite 0.15s;
-  box-shadow: inset 0 0 0 10vmin transparent;
-  -webkit-transform: translate(0, 0.75em) scale(0);
-  transform: translate(0, 0.75em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(3) {
-  top: 25%;
-  left: 49%;
-  height: 4vmin;
-  width: 4vmin;
-  -webkit-animation: love-burst 3s infinite 0.3s;
-  animation: love-burst 3s infinite 0.3s;
-  box-shadow: inset 0 0 0 2vmin transparent;
-  -webkit-transform: translate(0, 0.5em) scale(0);
-  transform: translate(0, 0.5em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(4) {
-  top: 63%;
-  left: 93%;
-  height: 3vmin;
-  width: 3vmin;
-  -webkit-animation: love-burst 3s infinite 0.45s;
-  animation: love-burst 3s infinite 0.45s;
-  box-shadow: inset 0 0 0 1.5vmin transparent;
-  -webkit-transform: translate(0, 0.35em) scale(0);
-  transform: translate(0, 0.35em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(5) {
-  top: 7%;
-  left: 56%;
-  height: 18vmin;
-  width: 18vmin;
-  -webkit-animation: love-burst 3s infinite 0.6s;
-  animation: love-burst 3s infinite 0.6s;
-  box-shadow: inset 0 0 0 9vmin transparent;
-  -webkit-transform: translate(0, 0.3em) scale(0);
-  transform: translate(0, 0.3em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(6) {
-  top: 10%;
-  left: 68%;
-  height: 5vmin;
-  width: 5vmin;
-  -webkit-animation: love-burst 3s infinite 0.75s;
-  animation: love-burst 3s infinite 0.75s;
-  box-shadow: inset 0 0 0 2.5vmin transparent;
-  -webkit-transform: translate(0, 1.1em) scale(0);
-  transform: translate(0, 1.1em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(7) {
-  top: 68%;
-  left: 1%;
-  height: 5vmin;
-  width: 5vmin;
-  -webkit-animation: love-burst 3s infinite 0.9s;
-  animation: love-burst 3s infinite 0.9s;
-  box-shadow: inset 0 0 0 2.5vmin transparent;
-  -webkit-transform: translate(0, 0.15em) scale(0);
-  transform: translate(0, 0.15em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(8) {
-  top: 61%;
-  left: 51%;
-  height: 11vmin;
-  width: 11vmin;
-  -webkit-animation: love-burst 3s infinite 1.05s;
-  animation: love-burst 3s infinite 1.05s;
-  box-shadow: inset 0 0 0 5.5vmin transparent;
-  -webkit-transform: translate(0, 1.05em) scale(0);
-  transform: translate(0, 1.05em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(9) {
-  top: 24%;
-  left: 45%;
-  height: 11vmin;
-  width: 11vmin;
-  -webkit-animation: love-burst 3s infinite 1.2s;
-  animation: love-burst 3s infinite 1.2s;
-  box-shadow: inset 0 0 0 5.5vmin transparent;
-  -webkit-transform: translate(0, 1em) scale(0);
-  transform: translate(0, 1em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(10) {
-  top: 13%;
-  left: 10%;
-  height: 19vmin;
-  width: 19vmin;
-  -webkit-animation: love-burst 3s infinite 1.35s;
-  animation: love-burst 3s infinite 1.35s;
-  box-shadow: inset 0 0 0 9.5vmin transparent;
-  -webkit-transform: translate(0, 1em) scale(0);
-  transform: translate(0, 1em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(11) {
-  top: 76%;
-  left: 7%;
-  height: 14vmin;
-  width: 14vmin;
-  -webkit-animation: love-burst 3s infinite 1.5s;
-  animation: love-burst 3s infinite 1.5s;
-  box-shadow: inset 0 0 0 7vmin transparent;
-  -webkit-transform: translate(0, 0.1em) scale(0);
-  transform: translate(0, 0.1em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(12) {
-  top: 22%;
-  left: 8%;
-  height: 17vmin;
-  width: 17vmin;
-  -webkit-animation: love-burst 3s infinite 1.65s;
-  animation: love-burst 3s infinite 1.65s;
-  box-shadow: inset 0 0 0 8.5vmin transparent;
-  -webkit-transform: translate(0, 0.2em) scale(0);
-  transform: translate(0, 0.2em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(13) {
-  top: 23%;
-  left: 81%;
-  height: 16vmin;
-  width: 16vmin;
-  -webkit-animation: love-burst 3s infinite 1.8s;
-  animation: love-burst 3s infinite 1.8s;
-  box-shadow: inset 0 0 0 8vmin transparent;
-  -webkit-transform: translate(0, 0.1em) scale(0);
-  transform: translate(0, 0.1em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(14) {
-  top: 77%;
-  left: 88%;
-  height: 3vmin;
-  width: 3vmin;
-  -webkit-animation: love-burst 3s infinite 1.95s;
-  animation: love-burst 3s infinite 1.95s;
-  box-shadow: inset 0 0 0 1.5vmin transparent;
-  -webkit-transform: translate(0, 0.45em) scale(0);
-  transform: translate(0, 0.45em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(15) {
-  top: 41%;
-  left: 1%;
-  height: 9vmin;
-  width: 9vmin;
-  -webkit-animation: love-burst 3s infinite 2.1s;
-  animation: love-burst 3s infinite 2.1s;
-  box-shadow: inset 0 0 0 4.5vmin transparent;
-  -webkit-transform: translate(0, 0.05em) scale(0);
-  transform: translate(0, 0.05em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(16) {
-  top: 51%;
-  left: 51%;
-  height: 8vmin;
-  width: 8vmin;
-  -webkit-animation: love-burst 3s infinite 2.25s;
-  animation: love-burst 3s infinite 2.25s;
-  box-shadow: inset 0 0 0 4vmin transparent;
-  -webkit-transform: translate(0, 1.15em) scale(0);
-  transform: translate(0, 1.15em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(17) {
-  top: 37%;
-  left: 65%;
-  height: 11vmin;
-  width: 11vmin;
-  -webkit-animation: love-burst 3s infinite 2.4s;
-  animation: love-burst 3s infinite 2.4s;
-  box-shadow: inset 0 0 0 5.5vmin transparent;
-  -webkit-transform: translate(0, 0.2em) scale(0);
-  transform: translate(0, 0.2em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(18) {
-  top: 11%;
-  left: 83%;
-  height: 18vmin;
-  width: 18vmin;
-  -webkit-animation: love-burst 3s infinite 2.55s;
-  animation: love-burst 3s infinite 2.55s;
-  box-shadow: inset 0 0 0 9vmin transparent;
-  -webkit-transform: translate(0, 0.9em) scale(0);
-  transform: translate(0, 0.9em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(19) {
-  top: 64%;
-  left: 86%;
-  height: 12vmin;
-  width: 12vmin;
-  -webkit-animation: love-burst 3s infinite 2.7s;
-  animation: love-burst 3s infinite 2.7s;
-  box-shadow: inset 0 0 0 6vmin transparent;
-  -webkit-transform: translate(0, 0.65em) scale(0);
-  transform: translate(0, 0.65em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-.bubble:nth-child(20) {
-  top: 39%;
-  left: 24%;
-  height: 19vmin;
-  width: 19vmin;
-  -webkit-animation: love-burst 3s infinite 2.85s;
-  animation: love-burst 3s infinite 2.85s;
-  box-shadow: inset 0 0 0 9.5vmin transparent;
-  -webkit-transform: translate(0, 0.2em) scale(0);
-  transform: translate(0, 0.2em) scale(0);
-  -webkit-transform-origin: center bottom;
-  transform-origin: center bottom;
-}
-
-@-webkit-keyframes love-burst {
-  50%,
-  100% {
-    box-shadow: inset 0 0 0 0 rgb(1, 175, 73);
-    -webkit-transform: translate(0, 0) scale(1);
-    transform: translate(0, 0) scale(1);
-  }
-}
-
-@keyframes love-burst {
-  50%,
-  100% {
-    box-shadow: inset 0 0 0 0 rgb(18, 226, 129);
-    -webkit-transform: translate(0, 0) scale(1);
-    transform: translate(0, 0) scale(1);
-  }
-}
-.heart {
-  fill: transparent;
-  opacity: 0;
-}
-.bubble:nth-child(1) .heart {
-  -webkit-animation: love 3s forwards infinite 0s;
-  animation: love 3s forwards infinite 0s;
-  -webkit-transform: scale(0.5) rotate(-4deg);
-  transform: scale(0.5) rotate(-4deg);
-}
-.bubble:nth-child(2) .heart {
-  -webkit-animation: love 3s forwards infinite 0.15s;
-  animation: love 3s forwards infinite 0.15s;
-  -webkit-transform: scale(0.5) rotate(22deg);
-  transform: scale(0.5) rotate(22deg);
-}
-.bubble:nth-child(3) .heart {
-  -webkit-animation: love 3s forwards infinite 0.3s;
-  animation: love 3s forwards infinite 0.3s;
-  -webkit-transform: scale(0.5) rotate(-5deg);
-  transform: scale(0.5) rotate(-5deg);
-}
-.bubble:nth-child(4) .heart {
-  -webkit-animation: love 3s forwards infinite 0.45s;
-  animation: love 3s forwards infinite 0.45s;
-  -webkit-transform: scale(0.5) rotate(50deg);
-  transform: scale(0.5) rotate(50deg);
-}
-.bubble:nth-child(5) .heart {
-  -webkit-animation: love 3s forwards infinite 0.6s;
-  animation: love 3s forwards infinite 0.6s;
-  -webkit-transform: scale(0.5) rotate(-29deg);
-  transform: scale(0.5) rotate(-29deg);
-}
-.bubble:nth-child(6) .heart {
-  -webkit-animation: love 3s forwards infinite 0.75s;
-  animation: love 3s forwards infinite 0.75s;
-  -webkit-transform: scale(0.5) rotate(35deg);
-  transform: scale(0.5) rotate(35deg);
-}
-.bubble:nth-child(7) .heart {
-  -webkit-animation: love 3s forwards infinite 0.9s;
-  animation: love 3s forwards infinite 0.9s;
-  -webkit-transform: scale(0.5) rotate(-5deg);
-  transform: scale(0.5) rotate(-5deg);
-}
-.bubble:nth-child(8) .heart {
-  -webkit-animation: love 3s forwards infinite 1.05s;
-  animation: love 3s forwards infinite 1.05s;
-  -webkit-transform: scale(0.5) rotate(40deg);
-  transform: scale(0.5) rotate(40deg);
-}
-.bubble:nth-child(9) .heart {
-  -webkit-animation: love 3s forwards infinite 1.2s;
-  animation: love 3s forwards infinite 1.2s;
-  -webkit-transform: scale(0.5) rotate(-35deg);
-  transform: scale(0.5) rotate(-35deg);
-}
-.bubble:nth-child(10) .heart {
-  -webkit-animation: love 3s forwards infinite 1.35s;
-  animation: love 3s forwards infinite 1.35s;
-  -webkit-transform: scale(0.5) rotate(28deg);
-  transform: scale(0.5) rotate(28deg);
-}
-.bubble:nth-child(11) .heart {
-  -webkit-animation: love 3s forwards infinite 1.5s;
-  animation: love 3s forwards infinite 1.5s;
-  -webkit-transform: scale(0.5) rotate(-3deg);
-  transform: scale(0.5) rotate(-3deg);
-}
-.bubble:nth-child(12) .heart {
-  -webkit-animation: love 3s forwards infinite 1.65s;
-  animation: love 3s forwards infinite 1.65s;
-  -webkit-transform: scale(0.5) rotate(48deg);
-  transform: scale(0.5) rotate(48deg);
-}
-.bubble:nth-child(13) .heart {
-  -webkit-animation: love 3s forwards infinite 1.8s;
-  animation: love 3s forwards infinite 1.8s;
-  -webkit-transform: scale(0.5) rotate(-33deg);
-  transform: scale(0.5) rotate(-33deg);
-}
-.bubble:nth-child(14) .heart {
-  -webkit-animation: love 3s forwards infinite 1.95s;
-  animation: love 3s forwards infinite 1.95s;
-  -webkit-transform: scale(0.5) rotate(40deg);
-  transform: scale(0.5) rotate(40deg);
-}
-.bubble:nth-child(15) .heart {
-  -webkit-animation: love 3s forwards infinite 2.1s;
-  animation: love 3s forwards infinite 2.1s;
-  -webkit-transform: scale(0.5) rotate(-29deg);
-  transform: scale(0.5) rotate(-29deg);
-}
-.bubble:nth-child(16) .heart {
-  -webkit-animation: love 3s forwards infinite 2.25s;
-  animation: love 3s forwards infinite 2.25s;
-  -webkit-transform: scale(0.5) rotate(19deg);
-  transform: scale(0.5) rotate(19deg);
-}
-.bubble:nth-child(17) .heart {
-  -webkit-animation: love 3s forwards infinite 2.4s;
-  animation: love 3s forwards infinite 2.4s;
-  -webkit-transform: scale(0.5) rotate(-29deg);
-  transform: scale(0.5) rotate(-29deg);
-}
-.bubble:nth-child(18) .heart {
-  -webkit-animation: love 3s forwards infinite 2.55s;
-  animation: love 3s forwards infinite 2.55s;
-  -webkit-transform: scale(0.5) rotate(14deg);
-  transform: scale(0.5) rotate(14deg);
-}
-.bubble:nth-child(19) .heart {
-  -webkit-animation: love 3s forwards infinite 2.7s;
-  animation: love 3s forwards infinite 2.7s;
-  -webkit-transform: scale(0.5) rotate(-10deg);
-  transform: scale(0.5) rotate(-10deg);
-}
-.bubble:nth-child(20) .heart {
-  -webkit-animation: love 3s forwards infinite 2.85s;
-  animation: love 3s forwards infinite 2.85s;
-  -webkit-transform: scale(0.5) rotate(46deg);
-  transform: scale(0.5) rotate(46deg);
-}
-
-@-webkit-keyframes love {
-  50% {
-    fill: rgb(253, 66, 19);
-    opacity: 1;
-  }
-}
-
-@keyframes love {
-  50% {
-    fill: rgb(253, 93, 19);
-    opacity: 1;
-  }
-}
-/* Foreground copy stays readable over the animated scene. */
-.content { z-index: 300; text-align: center; padding: 1.5rem; }
-.content h1 { margin-bottom: .6rem; }
-.content p { color: #fff4e5; }
-.cta-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; background: #783d31; text-decoration: none; }
-.cta-button:focus-visible, .flower:focus-visible { outline: 3px solid #fff2a1; outline-offset: 5px; }
-.message-panel { position: fixed; z-index: 300; top: max(1rem, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(92%, 600px); text-align: center; pointer-events: none; }
-.message-panel p { padding: .7rem 1rem; margin: 0 0 .5rem; border-radius: .8rem; background: rgba(1, 1, 19, .86); color: #fff; font: 500 clamp(.95rem, 2.5vw, 1.15rem)/1.4 system-ui, sans-serif; opacity: 0; animation: reveal-message 1s 5s forwards; }
-.message-panel .final-message { animation-delay: 10s; }
-.show-final .final-message { animation-delay: 0s; }
-@keyframes reveal-message { to { opacity: 1; } }
-footer { position: fixed; z-index: 300; bottom: max(.6rem, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: 95%; text-align: center; color: #fff4dd; font: 400 .8rem/1.4 system-ui,sans-serif; text-shadow: 0 1px 5px #000, 0 1px 5px #000; pointer-events: none; }
-.flower { cursor: pointer; }
-.flower-message { position: fixed; z-index: 310; max-width: min(85vw, 300px); padding: .5rem .8rem; border-radius: .7rem; transform: translateX(-50%); background: #171524; color: white; text-align: center; font: 500 1rem/1.35 system-ui,sans-serif; opacity: 0; pointer-events: none; transition: opacity .35s; }
-.flower-message.show { opacity: 1; }
+/* ===== Miga (su arte nuevo todavía se está haciendo) ===== */
 .miga { will-change: transform; position: fixed; z-index: 15; width: 160px; height: 160px; bottom: 4vh; left: calc(50% - 80px); pointer-events: none; }
-.container .miga { left: calc(50vw - 80px); }
 .miga-frame { position: absolute; width: 109px; height: 77px; left: 33px; top: 49px; background: url("assets/miga/right_002.webp") -358px -50px no-repeat; transform: scale(1.3); transform-origin: center bottom; }
 .miga-canvas { position: absolute; inset: 0; width: 160px; height: 160px; }
 .flower--tapped .flower__leafs { animation: miga-sway .6s ease-in-out 2; transform-origin: bottom center; }
-@keyframes miga-sway { 0%,100% { transform: rotate(0); } 50% { transform: rotate(18deg); } }
+@keyframes miga-sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(18deg); } }
+
 @media (orientation: portrait) {
   .flowers { transform: scale(1.18); }
   .flower--2 { margin-left: -5vmin; }
   .flower--3 { margin-left: 5vmin; }
   .miga { bottom: 6vh; }
   .miga-frame { transform: scale(1.05); }
+  .moon-cat { top: auto; bottom: 58vh; }
+  .landing .moon-cat { bottom: auto; top: 7vh; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .message-panel { width: min(70vw, 520px); top: .8rem; }
+  .msg { font-size: .95rem; }
+  .moon-cat { top: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .bubble { display: none; }
-  .message-panel p { opacity: 1; }
+  .floaties, .paw-trail { display: none; }
 }
-.landing { align-items: center; }
-/* Keep the landing copy legible over every part of the animated background. */
-.landing .content { background: #010113; border-radius: 1rem; }
-.landing .cta-button:hover { background-color: #713529; }
