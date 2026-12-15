@@ -99,7 +99,7 @@ const flowers = document.querySelectorAll('.flower');
 const flowerMessage = document.querySelector('.flower-message');
 const flowerLines = [
   'Te quiero mucho, Pitufa 🌼',
-  'Miau. En gatuno eso significa: descansa 🐾',
+  'Miau. En gatuno eso significa: descansa 🐱',
   'Una flor por cada vez que me haces sonreír',
   'Con todo mi corazón 💛',
   'Toma agüita, ¿sí? 🐱',
